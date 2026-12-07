@@ -1,137 +1,465 @@
-/* Mono High Contrast Theme */
+/* Almost Useful E-Ink Theme (forked from Mono High Contrast) */
+
+/* @settings
+
+name: Almost Useful E-Ink
+id: almostuseful-eink
+settings:
+    -
+        id: eink-display-heading
+        title: Display & Contrast
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: eink-carta-greyscale
+        title: Carta Greyscale Mode
+        description: Enable subtle solid greys (#e5e5e5 / #444444) for Regal/HD e-ink modes. Leave off for strict 1-bit pure black & white (recommended for A2, Speed, and BSR modes).
+        type: class-toggle
+        default: false
+    -
+        id: eink-hard-shadows
+        title: Hard Offset Shadows
+        description: Add zero-blur 3px offset shadows on modals, menus, popovers, and tooltips for flat depth without grey pixels.
+        type: class-toggle
+        default: false
+    -
+        id: eink-interaction-heading
+        title: Interaction & Refresh
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: eink-allow-cursor-blink
+        title: Allow Blinking Cursor
+        description: Re-enable the native blinking editor caret. Off by default to prevent continuous localized e-ink refreshes while typing.
+        type: class-toggle
+        default: false
+    -
+        id: eink-touch-targets
+        title: Extra Touch Target Padding
+        description: Increase tap target sizes for buttons, tabs, ribbon icons, and file tree items on e-ink tablets.
+        type: class-toggle
+        default: false
+    -
+        id: eink-typography-heading
+        title: Typography
+        type: heading
+        level: 2
+        collapsed: false
+    -
+        id: eink-body-weight
+        title: Body Font Weight
+        description: Slightly heavier weights prevent thin strokes from breaking up in fast e-ink refresh modes.
+        type: variable-select
+        default: '450'
+        options:
+            -
+                label: Regular (400)
+                value: '400'
+            -
+                label: Medium-Light (450)
+                value: '450'
+            -
+                label: Medium (500)
+                value: '500'
+
+*/
+
+/* ==========================================================================
+   1. Color Tokens — Strict 1-Bit Default (Pure Paper & Pure Ink)
+   ========================================================================== */
 
 .theme-light {
-  --white: #ffffff;
-  --black: #000000;
-  --gray-1: #666666;
-  --gray-2: #aaaaaa;
-  --primary: var(--white);
-
-  --panel-border-color: var(--primary);
-  --ribbon-background: var(--primary);
-  --background-primary: var(--primary);
-  --background-primary-alt: var(--primary);
-  --background-secondary: var(--primary);
-  --background-secondary-alt: var(--primary);
-  --background-accent: var(--black);
-  --background-modifier-border: var(--black);
-  --background-modifier-form-field: var(--white);
-  --background-modifier-form-field-highlighted: rgba(0, 0, 0, 0.1);
-  --background-modifier-box-shadow: rgba(0, 0, 0, 0.3);
-  --background-modifier-success: var(--black);
-  --background-modifier-error: var(--black);
-  --background-modifier-error-rgb: 0, 0, 0;
-  --background-modifier-error-hover: var(--black);
-  --background-modifier-cover: rgba(255, 255, 255, 0.8);
-  --checkbox-border-color: var(--black);
-  --checkbox-marker-color: var(--black);
-  --checklist-done-color: var(--black);
-  --code-background: #eeeeee;
-  --text-accent: var(--black);
-  --text-accent-hover: var(--gray-1);
-  --text-normal: var(--black);
-  --text-muted: var(--gray-1);
-  --text-faint: var(--gray-1);
-  --text-error: var(--black);
-  --text-error-hover: var(--black);
-  --text-highlight-bg: var(--black);
-  --text-highlight: var(--white);
-  --text-selection: var(--black);
-  --text-on-accent: var(--white);
-  --code-normal: var(--black);
-  --button-text-normal: var(--white);
-
-  --h1-color: var(--black);
-  --h2-color: var(--black);
-  --h3-color: var(--black);
-  --h4-color: var(--black);
-  --h5-color: var(--black);
-  --h6-color: var(--black);
-
-  --interactive-normal: var(--white);
-  --interactive-hover: #eeeeee;
-  --interactive-accent: var(--gray-2);
-  --interactive-accent-rgb: 0, 0, 0;
-  --interactive-accent-hover: var(--gray-1);
-  --button-interactive-normal: var(--black);
-  --scrollbar-active-thumb-bg: var(--black);
-  --scrollbar-bg: rgba(0, 0, 0, 0.05);
-  --scrollbar-thumb-bg: rgba(0, 0, 0, 0.2);
-  --nav-item-color: var(--black);
-  --nav-folder-item-color: var(--black);
-  --icon-color: var(--black);
+  --eink-paper: #ffffff;
+  --eink-ink: #000000;
+  --eink-muted: #000000;
+  --eink-faint: #000000;
+  --eink-surface: #ffffff;
+  --eink-code-bg: #ffffff;
+  --eink-hover-bg: #ffffff;
+  --eink-ink-rgb: 0, 0, 0;
+  --eink-paper-rgb: 255, 255, 255;
 }
 
-/* Mono Dark High Contrast Theme */
+/* Optional Carta Greyscale Mode (Style Settings toggle) */
+.theme-light.eink-carta-greyscale {
+  --eink-muted: #444444;
+  --eink-faint: #555555;
+  --eink-surface: #e5e5e5;
+  --eink-code-bg: #e5e5e5;
+  --eink-hover-bg: #e5e5e5;
+}
+
+/* Dark Mode fallback (Light Mode is strongly recommended for e-ink) */
 .theme-dark {
-  --white: #000000;
-  --black: #ffffff;
-  --gray-1: #999999;
-  --gray-2: #555555;
-  --primary: var(--white);
-
-  --panel-border-color: var(--primary);
-  --ribbon-background: var(--primary);
-  --background-primary: var(--primary);
-  --background-primary-alt: var(--primary);
-  --background-secondary: var(--primary);
-  --background-secondary-alt: var(--primary);
-  --background-accent: var(--black);
-  --background-modifier-border: var(--black);
-  --background-modifier-form-field: var(--white);
-  --background-modifier-form-field-highlighted: rgba(255, 255, 255, 0.1);
-  --background-modifier-box-shadow: rgba(255, 255, 255, 0.3);
-  --background-modifier-success: var(--black);
-  --background-modifier-error: var(--black);
-  --background-modifier-error-rgb: 255, 255, 255;
-  --background-modifier-error-hover: var(--black);
-  --background-modifier-cover: rgba(0, 0, 0, 0.8);
-  --checkbox-border-color: var(--black);
-  --checkbox-marker-color: var(--black);
-  --checklist-done-color: var(--black);
-  --code-background: #111111;
-  --text-accent: var(--black);
-  --text-accent-hover: var(--gray-1);
-  --text-normal: var(--black);
-  --text-muted: var(--gray-1);
-  --text-faint: var(--gray-1);
-  --text-error: var(--black);
-  --text-error-hover: var(--black);
-  --text-highlight-bg: var(--white);
-  --text-highlight: var(--black);
-  --text-selection: var(--black);
-  --text-on-accent: var(--white);
-  --code-normal: var(--black);
-  --button-text-normal: var(--white);
-
-  --h1-color: var(--black);
-  --h2-color: var(--black);
-  --h3-color: var(--black);
-  --h4-color: var(--black);
-  --h5-color: var(--black);
-  --h6-color: var(--black);
-
-  --interactive-normal: var(--white);
-  --interactive-hover: #111111;
-  --interactive-accent: var(--gray-2);
-  --interactive-accent-rgb: 255, 255, 255;
-  --interactive-accent-hover: var(--gray-1);
-  --button-interactive-normal: var(--black);
-  --scrollbar-active-thumb-bg: var(--black);
-  --scrollbar-bg: rgba(255, 255, 255, 0.05);
-  --scrollbar-thumb-bg: rgba(255, 255, 255, 0.2);
-  --nav-item-color: var(--black);
-  --nav-folder-item-color: var(--black);
-  --icon-color: var(--black);
+  --eink-paper: #000000;
+  --eink-ink: #ffffff;
+  --eink-muted: #ffffff;
+  --eink-faint: #ffffff;
+  --eink-surface: #000000;
+  --eink-code-bg: #000000;
+  --eink-hover-bg: #000000;
+  --eink-ink-rgb: 255, 255, 255;
+  --eink-paper-rgb: 0, 0, 0;
 }
 
-/* Fonts */
+.theme-dark.eink-carta-greyscale {
+  --eink-muted: #bbbbbb;
+  --eink-faint: #aaaaaa;
+  --eink-surface: #222222;
+  --eink-code-bg: #222222;
+  --eink-hover-bg: #222222;
+}
+
+.theme-light,
+.theme-dark {
+  /* Backgrounds — zero transparency, zero light-grey threshold flicker */
+  --background-primary: var(--eink-paper);
+  --background-primary-alt: var(--eink-surface);
+  --background-secondary: var(--eink-paper);
+  --background-secondary-alt: var(--eink-surface);
+  --ribbon-background: var(--eink-paper);
+  --ribbon-background-collapsed: var(--eink-paper);
+  --titlebar-background: var(--eink-paper);
+  --titlebar-background-focused: var(--eink-paper);
+  --tab-container-background: var(--eink-paper);
+  --tab-background-active: var(--eink-ink);
+  --modal-background: var(--eink-paper);
+  --prompt-input-bg: var(--eink-paper);
+  --status-bar-background: var(--eink-paper);
+  --nav-item-background-hover: var(--eink-hover-bg);
+  --nav-item-background-active: var(--eink-ink);
+  --nav-item-background-selected: var(--eink-ink);
+
+  /* Modifiers & Borders — crisp 1px solid ink, no rgba() */
+  --background-modifier-hover: var(--eink-hover-bg);
+  --background-modifier-active-hover: var(--eink-ink);
+  --background-modifier-border: var(--eink-ink);
+  --background-modifier-border-hover: var(--eink-ink);
+  --background-modifier-border-focus: var(--eink-ink);
+  --background-modifier-form-field: var(--eink-paper);
+  --background-modifier-form-field-highlighted: var(--eink-surface);
+  --background-modifier-box-shadow: transparent;
+  --background-modifier-cover: transparent;
+  --background-modifier-success: var(--eink-ink);
+  --background-modifier-error: var(--eink-ink);
+  --background-modifier-error-rgb: var(--eink-ink-rgb);
+  --background-modifier-error-hover: var(--eink-ink);
+  --background-modifier-message: var(--eink-ink);
+
+  /* Dividers & Chrome Borders */
+  --divider-width: 1px;
+  --divider-width-hover: 2px;
+  --divider-color: var(--eink-ink);
+  --divider-color-hover: var(--eink-ink);
+  --panel-border-color: var(--eink-ink);
+  --tab-divider-color: var(--eink-ink);
+  --tab-outline-color: var(--eink-ink);
+  --tab-outline-width: 1px;
+  --modal-border-width: 2px;
+  --modal-border-color: var(--eink-ink);
+  --prompt-border-width: 2px;
+  --prompt-border-color: var(--eink-ink);
+  --status-bar-border-width: 1px 0 0 1px;
+  --status-bar-border-color: var(--eink-ink);
+
+  /* Zero Shadows & Zero Glows */
+  --shadow-s: none;
+  --shadow-l: none;
+  --input-shadow: none;
+  --input-shadow-hover: none;
+
+  /* Zero Radius — prevents antialiased grey corner pixels on 1-bit panels */
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --radius-xl: 0px;
+  --button-radius: 0px;
+  --input-radius: 0px;
+  --checkbox-radius: 0px;
+  --tab-radius: 0px;
+  --tab-radius-active: 0px;
+  --toggle-radius: 0px;
+  --toggle-thumb-radius: 0px;
+  --tag-radius: 0px;
+  --callout-radius: 0px;
+  --modal-radius: 0px;
+
+  /* Text */
+  --text-normal: var(--eink-ink);
+  --text-muted: var(--eink-muted);
+  --text-faint: var(--eink-faint);
+  --text-accent: var(--eink-ink);
+  --text-accent-hover: var(--eink-ink);
+  --text-on-accent: var(--eink-paper);
+  --text-on-accent-inverted: var(--eink-ink);
+  --text-error: var(--eink-ink);
+  --text-error-hover: var(--eink-ink);
+  --text-warning: var(--eink-ink);
+  --text-success: var(--eink-ink);
+  --text-highlight-bg: var(--eink-ink);
+  --text-highlight-bg-rgb: var(--eink-ink-rgb);
+  --text-highlight: var(--eink-paper);
+  --text-selection: var(--eink-ink);
+
+  /* Headings */
+  --h1-color: var(--eink-ink);
+  --h2-color: var(--eink-ink);
+  --h3-color: var(--eink-ink);
+  --h4-color: var(--eink-ink);
+  --h5-color: var(--eink-ink);
+  --h6-color: var(--eink-ink);
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+
+  /* Links — always underlined for touch/stylus visibility */
+  --link-color: var(--eink-ink);
+  --link-color-hover: var(--eink-ink);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--eink-ink);
+  --link-external-color-hover: var(--eink-ink);
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+  --link-unresolved-color: var(--eink-ink);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: var(--eink-ink);
+
+  /* Interactive Controls */
+  --interactive-normal: var(--eink-paper);
+  --interactive-hover: var(--eink-hover-bg);
+  --interactive-accent: var(--eink-ink);
+  --interactive-accent-rgb: var(--eink-ink-rgb);
+  --interactive-accent-hover: var(--eink-ink);
+  --button-interactive-normal: var(--eink-ink);
+  --button-text-normal: var(--eink-paper);
+
+  /* Checkboxes & Toggles */
+  --checkbox-color: var(--eink-ink);
+  --checkbox-color-hover: var(--eink-ink);
+  --checkbox-border-color: var(--eink-ink);
+  --checkbox-border-color-hover: var(--eink-ink);
+  --checkbox-marker-color: var(--eink-paper);
+  --checklist-done-color: var(--eink-muted);
+  --toggle-border-width: 1px;
+  --toggle-thumb-color: var(--eink-ink);
+
+  /* Icons & Navigation */
+  --icon-color: var(--eink-ink);
+  --icon-color-hover: var(--eink-ink);
+  --icon-color-active: var(--eink-ink);
+  --icon-color-focused: var(--eink-ink);
+  --icon-opacity: 1;
+  --icon-opacity-hover: 1;
+  --icon-opacity-active: 1;
+  --nav-item-color: var(--eink-ink);
+  --nav-item-color-hover: var(--eink-ink);
+  --nav-item-color-active: var(--eink-paper);
+  --nav-item-color-selected: var(--eink-paper);
+  --nav-folder-item-color: var(--eink-ink);
+  --nav-collapse-icon-color: var(--eink-ink);
+  --nav-collapse-icon-color-collapsed: var(--eink-ink);
+  --nav-indentation-guide-color: var(--eink-ink);
+  --nav-indentation-guide-width: 1px;
+  --tab-text-color: var(--eink-ink);
+  --tab-text-color-active: var(--eink-paper);
+  --tab-text-color-focused: var(--eink-ink);
+  --tab-text-color-focused-active: var(--eink-paper);
+  --tab-text-color-focused-highlighted: var(--eink-paper);
+  --tab-text-color-focused-active-current: var(--eink-paper);
+
+  /* Code, Blockquotes, Callouts, Tables, Tags */
+  --code-normal: var(--eink-ink);
+  --code-background: var(--eink-code-bg);
+  --code-comment: var(--eink-muted);
+  --code-function: var(--eink-ink);
+  --code-important: var(--eink-ink);
+  --code-keyword: var(--eink-ink);
+  --code-operator: var(--eink-ink);
+  --code-property: var(--eink-ink);
+  --code-punctuation: var(--eink-ink);
+  --code-string: var(--eink-ink);
+  --code-tag: var(--eink-ink);
+  --code-value: var(--eink-ink);
+  --blockquote-border-thickness: 3px;
+  --blockquote-border-color: var(--eink-ink);
+  --blockquote-background-color: var(--eink-paper);
+  --callout-border-width: 1px;
+  --callout-border-opacity: 1;
+  --callout-default: var(--eink-ink-rgb);
+  --callout-info: var(--eink-ink-rgb);
+  --callout-summary: var(--eink-ink-rgb);
+  --callout-tip: var(--eink-ink-rgb);
+  --callout-todo: var(--eink-ink-rgb);
+  --callout-bug: var(--eink-ink-rgb);
+  --callout-error: var(--eink-ink-rgb);
+  --callout-fail: var(--eink-ink-rgb);
+  --callout-example: var(--eink-ink-rgb);
+  --callout-important: var(--eink-ink-rgb);
+  --callout-success: var(--eink-ink-rgb);
+  --callout-question: var(--eink-ink-rgb);
+  --callout-warning: var(--eink-ink-rgb);
+  --callout-quote: var(--eink-ink-rgb);
+  --table-border-width: 1px;
+  --table-border-color: var(--eink-ink);
+  --table-header-border-width: 1px;
+  --table-header-border-color: var(--eink-ink);
+  --table-header-background: var(--eink-surface);
+  --table-header-background-hover: var(--eink-surface);
+  --table-row-background-hover: var(--eink-hover-bg);
+  --tag-color: var(--eink-ink);
+  --tag-color-hover: var(--eink-paper);
+  --tag-background: var(--eink-paper);
+  --tag-background-hover: var(--eink-ink);
+  --tag-border-color: var(--eink-ink);
+  --tag-border-color-hover: var(--eink-ink);
+  --tag-border-width: 1px;
+  --hr-color: var(--eink-ink);
+  --hr-thickness: 1px;
+  --indentation-guide-color: var(--eink-ink);
+  --indentation-guide-color-active: var(--eink-ink);
+  --indentation-guide-width: 1px;
+  --indentation-guide-width-active: 2px;
+
+  /* Scrollbars — solid ink, zero alpha */
+  --scrollbar-bg: var(--eink-paper);
+  --scrollbar-thumb-bg: var(--eink-ink);
+  --scrollbar-active-thumb-bg: var(--eink-ink);
+
+  /* Typography */
+  --eink-body-weight: 450;
+  --bold-weight: 700;
+  --line-height-normal: 1.6;
+  --line-height-tight: 1.35;
+}
+
+/* ==========================================================================
+   2. Zero Flicker & Zero Ghosting — Kill Animations, Transitions, Shadows,
+      Glows, Gradients, Masks & Backdrop Blurs
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Strip all soft drop shadows & focus glows */
+body,
+button,
+input,
+select,
+textarea,
+.modal,
+.prompt,
+.menu,
+.popover,
+.tooltip,
+.notice,
+.suggestion-container,
+.workspace-tab-header,
+.workspace-tab-header.is-active,
+.workspace-leaf-resize-handle,
+.checkbox-container,
+.checkbox-container::after,
+.dropdown,
+.clickable-icon,
+.search-input-container input,
+.markdown-rendered pre,
+.markdown-rendered blockquote,
+.callout {
+  box-shadow: none !important;
+}
+
+/* Strip Obsidian's fade-out gradient masks on overflowing titles & toolbars */
+.workspace-tab-header-inner-title,
+.nav-file-title-content,
+.nav-folder-title-content,
+.view-header-title-container,
+.view-header-title-container::after,
+.view-header-title-container::before,
+.tree-item-inner,
+.mobile-toolbar,
+.mobile-toolbar-options-list,
+.workspace-tab-header-container-inner {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  background-image: none !important;
+}
+
+.view-header-title-container::after,
+.view-header-title-container::before {
+  display: none !important;
+}
+
+/* Crisp binary focus outline instead of blurred glow */
+:focus-visible,
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+.clickable-icon:focus-visible {
+  outline: 2px solid var(--eink-ink) !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+
+/* Keep editor canvas focus clean without an outer box around the whole note */
+.cm-editor:focus,
+.cm-editor:focus-visible,
+.cm-content:focus,
+.cm-content:focus-visible,
+.cm-scroller:focus,
+.cm-scroller:focus-visible {
+  outline: none !important;
+}
+
+/* ==========================================================================
+   3. Static Non-Blinking Cursor (CodeMirror 6 + Native Inputs)
+   ========================================================================== */
+
 body {
-  --font-interface: "FuraMono Nerd Font", monospace;
-  -webkit-font-smoothing: auto;
+  caret-color: var(--eink-ink);
 }
 
-/* Typography */
+body:not(.eink-allow-cursor-blink) .cm-cursorLayer {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+body:not(.eink-allow-cursor-blink) .cm-cursor,
+body:not(.eink-allow-cursor-blink) .cm-cursor-primary {
+  border-left: 2px solid var(--eink-ink) !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   4. Typography & Document Hierarchy
+   ========================================================================== */
+
+body {
+  font-weight: var(--eink-body-weight);
+  -webkit-font-smoothing: antialiased;
+}
+
+.markdown-rendered,
+.cm-s-obsidian {
+  font-weight: var(--eink-body-weight);
+  line-height: var(--line-height-normal);
+}
+
 h1,
 h2,
 h3,
@@ -140,8 +468,12 @@ h5,
 h6,
 strong,
 b,
-.view-header-title {
-  font-weight: 600;
+.cm-strong,
+.cm-header,
+.view-header-title,
+.inline-title {
+  font-weight: 700;
+  color: var(--eink-ink);
 }
 
 .markdown-rendered h1,
@@ -150,214 +482,549 @@ b,
 .markdown-rendered h4,
 .markdown-rendered h5,
 .markdown-rendered h6 {
-  color: var(--text-normal);
+  color: var(--eink-ink);
+  margin-top: 1.25em;
   margin-bottom: 0.5em;
-  padding-bottom: 0.3em;
+  padding-bottom: 0.25em;
 }
 
-/* Links */
+.markdown-rendered h1,
+.inline-title {
+  border-bottom: 2px solid var(--eink-ink);
+}
+
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--eink-ink);
+}
+
+/* ==========================================================================
+   5. Links — Always Underlined (Touch & Stylus Friendly)
+   ========================================================================== */
+
 a,
-.markdown-preview-view .internal-link {
-  color: var(--text-accent);
-  text-decoration: none;
-}
-
-a:hover,
-.markdown-preview-view .internal-link:hover {
-  color: var(--text-accent-hover);
+.markdown-rendered a,
+.markdown-preview-view .internal-link,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-url {
+  color: var(--eink-ink);
   text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
 }
 
-/* Code blocks and inline code */
-.markdown-rendered code,
+.external-link,
+.cm-s-obsidian span.cm-url {
+  text-decoration-style: dashed;
+}
+
+.is-unresolved {
+  opacity: 1 !important;
+  text-decoration-style: dotted !important;
+}
+
+/* ==========================================================================
+   6. Code, Blockquotes, Callouts, Tables, Tags & Horizontal Rules
+   ========================================================================== */
+
+/* Inline code — bordered in 1-bit mode, solid grey fill in Carta Greyscale */
+.markdown-rendered :not(pre) > code,
 .cm-s-obsidian .cm-inline-code {
-  color: var(--code-normal);
-  background-color: var(--code-background);
+  color: var(--eink-ink);
+  background-color: var(--eink-code-bg);
   font-family: var(--font-monospace);
-  padding: 0 4px;
+  padding: 1px 4px;
+  border: 1px solid var(--eink-ink);
   border-radius: 0;
 }
 
-/* Blockquotes */
-blockquote {
-  border-left: 0.5px solid var(--background-modifier-border);
-  margin: 1em 0;
-  padding: 0 1em;
+/* Code blocks */
+.markdown-rendered pre {
+  background-color: var(--eink-code-bg);
+  border: 1px solid var(--eink-ink);
+  border-left: 3px solid var(--eink-ink);
+  border-radius: 0;
+  padding: 12px 14px;
 }
 
-/* Tables */
+.markdown-rendered pre code {
+  border: none;
+  padding: 0;
+  background-color: transparent;
+}
+
+.markdown-rendered pre button.copy-code-button {
+  background-color: var(--eink-paper);
+  color: var(--eink-ink);
+  border: 1px solid var(--eink-ink);
+  opacity: 1;
+}
+
+.cm-s-obsidian .HyperMD-codeblock {
+  background-color: var(--eink-code-bg);
+}
+
+/* Blockquotes — crisp 3px integer border */
+.markdown-rendered blockquote {
+  background-color: var(--eink-paper);
+  border: none;
+  border-left: 3px solid var(--eink-ink);
+  margin: 1em 0;
+  padding: 0.25em 1em;
+}
+
+/* Callouts — flat monochrome box with strong left bar, zero color wash */
+.callout {
+  background-color: var(--eink-paper) !important;
+  border: 1px solid var(--eink-ink) !important;
+  border-left: 4px solid var(--eink-ink) !important;
+  border-radius: 0 !important;
+  padding: 10px 14px;
+}
+
+.callout-title {
+  color: var(--eink-ink) !important;
+  font-weight: 700;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--eink-ink);
+  margin-bottom: 8px;
+}
+
+.callout-icon svg {
+  color: var(--eink-ink) !important;
+  stroke: var(--eink-ink) !important;
+}
+
+/* Tables — crisp 1px integer borders */
 .markdown-rendered table {
-  border: 0.5px solid var(--background-modifier-border);
+  border: 1px solid var(--eink-ink);
   border-collapse: collapse;
-  font-size: 0.9em;
+  width: 100%;
 }
 
 .markdown-rendered th,
 .markdown-rendered td {
-  border: 0.5px solid var(--background-modifier-border);
-  padding: 6px 13px;
-  font-size: 0.9em;
+  border: 1px solid var(--eink-ink);
+  padding: 8px 12px;
 }
 
-/* Checkboxes */
-.task-list-item-checkbox {
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 0 !important;
+.markdown-rendered th {
+  font-weight: 700;
+  background-color: var(--eink-surface);
+  border-bottom: 2px solid var(--eink-ink);
 }
 
-.task-list-item-checkbox:checked {
-  background-color: var(--interactive-accent);
+/* Tags */
+a.tag,
+.cm-s-obsidian span.cm-hashtag {
+  color: var(--eink-ink);
+  background-color: var(--eink-paper);
+  border: 1px solid var(--eink-ink);
+  padding: 1px 6px;
+  text-decoration: none;
 }
 
-/* Graph view */
-.graph-view.color-fill {
-  color: var(--background-modifier-border);
+a.tag:hover {
+  background-color: var(--eink-ink);
+  color: var(--eink-paper);
 }
 
-.graph-view.color-circle {
-  color: var(--text-normal);
+/* Horizontal rules */
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--eink-ink);
+  margin: 1.5em 0;
 }
 
-.graph-view.color-line {
-  color: var(--background-modifier-border);
+/* ==========================================================================
+   7. Selection, Highlights & CodeMirror 6 States (Pure Inversion)
+   ========================================================================== */
+
+::selection {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
 }
 
-.graph-view.color-text {
-  color: var(--text-normal);
+::-moz-selection {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
 }
 
-/* Buttons */
-button {
-  background-color: var(--interactive-normal);
-  color: var(--text-normal);
+/* CodeMirror 6 selection — crisp solid inversion, no translucent tint */
+.cm-editor .cm-selectionBackground,
+.cm-editor.cm-focused .cm-selectionBackground,
+.cm-s-obsidian .cm-selectionBackground {
+  background-color: var(--eink-ink) !important;
 }
 
-button:hover {
-  background-color: var(--interactive-hover);
+.cm-editor .cm-line::selection,
+.cm-editor .cm-line > span::selection,
+.cm-editor .cm-line > span > span::selection {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
 }
 
-/* Tooltips */
-.tooltip {
-  background-color: var(--background-secondary);
-  color: var(--text-normal);
-  border: 0.5px solid var(--background-modifier-border);
+/* Keep active line clean (no light grey fill that flickers while typing) */
+.cm-active {
+  background-color: transparent !important;
 }
 
-/* Highlight styles */
+/* Highlights (==highlighted==) */
 .markdown-preview-view mark,
+.markdown-rendered mark,
 .cm-s-obsidian span.cm-highlight,
-.cm-s-obsidian span.cm-formatting-highlight,
-.markdown-rendered mark {
-  background-color: var(--text-highlight-bg);
-  color: var(--text-highlight) !important;
-  padding: 4px;
+.cm-s-obsidian span.cm-formatting-highlight {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+  padding: 1px 4px;
   border-radius: 0;
 }
 
-/* Dark mode overrides */
-.theme-dark .markdown-preview-view mark,
-.theme-dark .cm-s-obsidian span.cm-highlight,
-.theme-dark .cm-s-obsidian span.cm-formatting-highlight,
-.theme-dark .markdown-rendered mark {
-  background-color: #ffffff;
-  color: #000000 !important;
+/* Search & Quick Switcher Highlights */
+.search-result-file-matched-text,
+.suggestion-highlight,
+.is-flashing {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+  border-radius: 0;
 }
 
-/* Text selection colors */
-::selection {
-  background-color: var(--text-highlight-bg) !important;
-  color: var(--text-highlight) !important;
-}
-
-/* For Firefox */
-::-moz-selection {
-  background-color: var(--text-highlight-bg) !important;
-  color: var(--text-highlight) !important;
-}
-
-/* For Code Mirror editor */
-.cm-s-obsidian .CodeMirror-selected,
-.CodeMirror-selected {
-  background-color: var(--text-highlight-bg) !important;
-}
-
-.cm-s-obsidian .CodeMirror-line::selection,
-.cm-s-obsidian .CodeMirror-line > span::selection,
-.cm-s-obsidian .CodeMirror-line > span > span::selection {
-  background-color: var(--text-highlight-bg) !important;
-  color: var(--text-highlight) !important;
-}
-
-.CodeMirror-line::-moz-selection,
-.CodeMirror-line > span::-moz-selection,
-.CodeMirror-line > span > span::-moz-selection {
-  background-color: var(--text-highlight-bg) !important;
-  color: var(--text-highlight) !important;
-}
-
-/* Dark mode text selection overrides */
-.theme-dark ::selection {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-.theme-dark ::-moz-selection {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-.theme-dark .cm-s-obsidian .CodeMirror-selected,
-.theme-dark .CodeMirror-selected {
-  background-color: #ffffff !important;
-}
-
-.theme-dark .cm-s-obsidian .CodeMirror-line::selection,
-.theme-dark .cm-s-obsidian .CodeMirror-line > span::selection,
-.theme-dark .cm-s-obsidian .CodeMirror-line > span > span::selection {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-.theme-dark .CodeMirror-line::-moz-selection,
-.theme-dark .CodeMirror-line > span::-moz-selection,
-.theme-dark .CodeMirror-line > span > span::-moz-selection {
-  background-color: #ffffff !important;
-  color: #000000 !important;
-}
-
-/* File explorer style - make files in folders have opacity 0.8 */
-.nav-folder-children .nav-file-title {
-  opacity: 0.5;
-  transition: opacity ease-in-out;
-}
-
-.nav-folder-children .nav-file-title:hover,
-.nav-folder-children .nav-file-title.is-active {
-  opacity: 1;
-}
-
-/* Side bar (Search Result) Highlight Fix */
-
-.search-result-file-matched-text {
-  background-color: var(--text-highlight-bg);
-  color: var(--text-highlight) !important;
+.search-result-file-match {
+  border-bottom: 1px solid var(--eink-ink);
+  padding: 6px 4px;
 }
 
 .search-result-file-match.tappable:hover {
-  background-color: rgba(0,0,0,0.07);
+  background-color: var(--eink-hover-bg);
 }
 
-/* Theme search result highlight fix */
+/* ==========================================================================
+   8. Interactive Controls, Buttons, Inputs, Checkboxes & Toggles
+   ========================================================================== */
 
-.suggestion-highlight {
-  background-color: var(--text-highlight-bg);
-  color: var(--text-highlight) !important;
-}
-
-/* Flashing text highlight fix*/
-
-.is-flashing {
-  background-color: var(--text-highlight-bg);
-  color: var(--text-highlight) !important;
+button,
+.mod-cta,
+.mod-warning {
+  background-color: var(--eink-paper);
+  color: var(--eink-ink);
+  border: 1px solid var(--eink-ink) !important;
   border-radius: 0;
+  font-weight: 600;
+}
+
+button.mod-cta,
+button.mod-warning {
+  background-color: var(--eink-ink);
+  color: var(--eink-paper);
+}
+
+button:hover {
+  background-color: var(--eink-ink);
+  color: var(--eink-paper);
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select.dropdown {
+  background-color: var(--eink-paper);
+  color: var(--eink-ink);
+  border: 1px solid var(--eink-ink) !important;
+  border-radius: 0;
+}
+
+/* Checkboxes — solid 1px square, binary inversion when checked */
+input[type="checkbox"],
+.task-list-item-checkbox {
+  border: 1px solid var(--eink-ink) !important;
+  border-radius: 0 !important;
+  background-color: var(--eink-paper);
+}
+
+input[type="checkbox"]:checked,
+.task-list-item-checkbox:checked {
+  background-color: var(--eink-ink) !important;
+  border-color: var(--eink-ink) !important;
+}
+
+/* Toggles */
+.checkbox-container {
+  background-color: var(--eink-paper) !important;
+  border: 1px solid var(--eink-ink) !important;
+  border-radius: 0 !important;
+}
+
+.checkbox-container::after {
+  background-color: var(--eink-ink) !important;
+  border-radius: 0 !important;
+}
+
+.checkbox-container.is-enabled {
+  background-color: var(--eink-ink) !important;
+}
+
+.checkbox-container.is-enabled::after {
+  background-color: var(--eink-paper) !important;
+}
+
+/* Sliders */
+input[type="range"] {
+  background-color: var(--eink-ink);
+  height: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  background-color: var(--eink-paper);
+  border: 2px solid var(--eink-ink);
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   9. Workspace Chrome — Tabs, File Explorer, Ribbon, Modals, Menus & Popovers
+   ========================================================================== */
+
+/* File Explorer — full opacity, zero grey wash, binary inversion on active */
+.nav-folder-children .nav-file-title,
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self {
+  opacity: 1 !important;
+  color: var(--eink-ink);
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.nav-folder-title {
+  font-weight: 700;
+}
+
+.nav-file-title.is-active,
+.nav-folder-title.is-active,
+.tree-item-self.is-active,
+.nav-file-title.is-selected,
+.tree-item-self.is-selected {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+}
+
+.nav-file-title.is-active .nav-file-title-content,
+.tree-item-self.is-active .tree-item-inner,
+.tree-item-self.is-active .tree-item-icon,
+.tree-item-self.is-active svg {
+  color: var(--eink-paper) !important;
+  stroke: var(--eink-paper) !important;
+}
+
+/* Tabs — clear solid borders & inverted active tab */
+.workspace-tab-header-container {
+  border-bottom: 1px solid var(--eink-ink);
+}
+
+.workspace-tab-header {
+  border-right: 1px solid var(--eink-ink);
+  border-radius: 0;
+  color: var(--eink-ink);
+  background-color: var(--eink-paper);
+}
+
+.workspace-tab-header.is-active {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+}
+
+.workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+.workspace-tab-header.is-active .workspace-tab-header-inner-close-button,
+.workspace-tab-header.is-active svg {
+  color: var(--eink-paper) !important;
+  stroke: var(--eink-paper) !important;
+}
+
+/* View Header & Ribbon */
+.view-header {
+  border-bottom: 1px solid var(--eink-ink);
+}
+
+.workspace-ribbon {
+  border-right: 1px solid var(--eink-ink);
+}
+
+.side-dock-ribbon-action.is-active,
+.clickable-icon.is-active {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+}
+
+.side-dock-ribbon-action.is-active svg,
+.clickable-icon.is-active svg {
+  color: var(--eink-paper) !important;
+  stroke: var(--eink-paper) !important;
+}
+
+/* Floating Surfaces — crisp 2px solid borders, no blurred scrims */
+.modal-bg {
+  background-color: transparent !important;
+  opacity: 1 !important;
+}
+
+.modal,
+.prompt,
+.menu,
+.popover,
+.suggestion-container,
+.notice {
+  background-color: var(--eink-paper) !important;
+  color: var(--eink-ink) !important;
+  border: 2px solid var(--eink-ink) !important;
+  border-radius: 0 !important;
+}
+
+.tooltip {
+  background-color: var(--eink-paper) !important;
+  color: var(--eink-ink) !important;
+  border: 1px solid var(--eink-ink) !important;
+  border-radius: 0 !important;
+}
+
+.tooltip-arrow {
+  display: none !important;
+}
+
+/* Selected Menu & Command Palette Items */
+.menu-item.selected,
+.suggestion-item.is-selected {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+}
+
+.menu-item.selected .menu-item-icon,
+.menu-item.selected svg,
+.suggestion-item.is-selected .suggestion-note,
+.suggestion-item.is-selected .suggestion-aux,
+.suggestion-item.is-selected .suggestion-hotkey,
+.suggestion-item.is-selected svg {
+  color: var(--eink-paper) !important;
+  stroke: var(--eink-paper) !important;
+}
+
+.suggestion-item.is-selected .suggestion-highlight {
+  background-color: var(--eink-paper) !important;
+  color: var(--eink-ink) !important;
+}
+
+/* Optional Hard Offset Shadows (zero-blur, zero-grey depth) */
+body.eink-hard-shadows .modal,
+body.eink-hard-shadows .prompt,
+body.eink-hard-shadows .menu,
+body.eink-hard-shadows .popover,
+body.eink-hard-shadows .suggestion-container,
+body.eink-hard-shadows .notice,
+body.eink-hard-shadows .tooltip {
+  box-shadow: 3px 3px 0 0 var(--eink-ink) !important;
+}
+
+/* ==========================================================================
+   10. Scrollbars — Solid Ink, Zero Alpha
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: var(--eink-paper);
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--eink-paper);
+  border-left: 1px solid var(--eink-ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--eink-ink);
+  border: 1px solid var(--eink-paper);
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   11. Graph View — Pure Monochrome
+   ========================================================================== */
+
+.graph-view.color-fill {
+  color: var(--eink-ink);
+}
+
+.graph-view.color-fill-focused {
+  color: var(--eink-ink);
+}
+
+.graph-view.color-fill-tag,
+.graph-view.color-fill-attachment,
+.graph-view.color-fill-unresolved {
+  color: var(--eink-muted);
+}
+
+.graph-view.color-circle {
+  color: var(--eink-ink);
+}
+
+.graph-view.color-line {
+  color: var(--eink-ink);
+}
+
+.graph-view.color-line-highlight {
+  color: var(--eink-ink);
+}
+
+.graph-view.color-text {
+  color: var(--eink-ink);
+}
+
+/* ==========================================================================
+   12. Touch & Stylus Ergonomics (Mobile / Boox Tablet)
+   ========================================================================== */
+
+.mobile-toolbar {
+  background-color: var(--eink-paper);
+  border-top: 1px solid var(--eink-ink);
+}
+
+.mobile-toolbar-option {
+  border-right: 1px solid var(--eink-ink);
+  padding: 6px 10px;
+}
+
+.workspace-drawer {
+  background-color: var(--eink-paper);
+  border-right: 2px solid var(--eink-ink);
+}
+
+.workspace-drawer.mod-right {
+  border-right: none;
+  border-left: 2px solid var(--eink-ink);
+}
+
+/* Extra Touch Target Padding (Style Settings toggle) */
+body.eink-touch-targets .clickable-icon,
+body.eink-touch-targets .side-dock-ribbon-action {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px;
+}
+
+body.eink-touch-targets .nav-file-title,
+body.eink-touch-targets .nav-folder-title,
+body.eink-touch-targets .tree-item-self {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+
+body.eink-touch-targets .workspace-tab-header {
+  min-height: 40px;
+}
+
+body.eink-touch-targets button {
+  min-height: 38px;
+  padding: 6px 14px;
 }

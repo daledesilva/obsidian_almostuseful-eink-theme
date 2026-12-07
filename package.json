@@ -1,18 +1,20 @@
 {
-  "name": "obsidian-mono-high-contrast-theme",
-  "version": "1.0.0",
-  "description": "A high contrast theme for Obsidian",
-  "author": "Manuel Coca",
-  "authorUrl": "https://github.com/manuelcoca",
+  "name": "obsidian_almostuseful-eink-theme",
+  "version": "0.1.0",
+  "description": "An e-ink focused theme for Obsidian, forked from Mono High Contrast",
+  "author": "Dale de Silva",
+  "authorUrl": "https://designdebt.club",
   "repository": {
     "type": "git",
-    "url": "https://github.com/manuelcoca/obsidian-mono-high-contrast-theme"
+    "url": "https://github.com/daledesilva/obsidian_almostuseful-eink-theme"
   },
   "keywords": [
     "obsidian",
     "theme",
+    "e-ink",
+    "eink",
     "high-contrast",
-    "monospace"
+    "boox"
   ],
   "main": "theme.css",
   "scripts": {
