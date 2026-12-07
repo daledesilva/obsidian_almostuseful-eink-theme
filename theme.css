@@ -864,9 +864,16 @@ input[type="range"]::-webkit-slider-thumb {
   stroke: var(--eink-paper) !important;
 }
 
-/* Floating Surfaces — crisp 2px solid borders, no blurred scrims */
+/* Floating Surfaces — crisp 2px solid borders, diagonal 1-bit modal hatch */
 .modal-bg {
   background-color: transparent !important;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--eink-ink) 0,
+    var(--eink-ink) 1px,
+    transparent 1px,
+    transparent 10px
+  ) !important;
   opacity: 1 !important;
 }
 
