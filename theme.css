@@ -1310,3 +1310,37 @@ select,
 .search-input-container input {
   border-radius: 10px !important;
 }
+
+/* Slider knob: round, paper fill, black outline */
+input[type="range"]::-webkit-slider-thumb {
+  border-radius: 50% !important;
+}
+
+/* Colour swatch gets a black outline */
+input[type="color"] {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0 !important;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 2px solid var(--eink-ink) !important;
+  border-radius: 50% !important;
+}
+
+/* Restore-default icons stay solid black, even when there's nothing to restore */
+.clickable-icon.extra-setting-button,
+.clickable-icon.extra-setting-button[aria-disabled="true"] {
+  color: var(--eink-ink) !important;
+  opacity: 1 !important;
+}
+
+.clickable-icon.extra-setting-button svg {
+  color: var(--eink-ink) !important;
+  stroke: var(--eink-ink) !important;
+}
