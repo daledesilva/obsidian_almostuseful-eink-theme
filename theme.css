@@ -1243,3 +1243,23 @@ body.eink-touch-targets button {
   color: var(--eink-ink) !important;
   font-weight: 600;
 }
+
+/* While the native vault switcher popup is open (its <select> holds focus), tint the side panel light grey, then snap back to paper after 3s.
+   A single hard step (no in-between greys) keeps it e-ink friendly; this deliberately overrides the global animation kill-switch. */
+@keyframes eink-switcher-tint {
+  from { background-color: #e0e0e0; }
+  to { background-color: var(--eink-paper); }
+}
+
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus),
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-drawer-inner,
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-drawer-active-tab-container,
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-drawer-header-switcher select {
+  animation: eink-switcher-tint 3s steps(1, end) forwards !important;
+}
+
+/* Hide Obsidian's white edge fades so they don't show as bands against the tint */
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-leaf-content::after,
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .nav-buttons-container::after {
+  display: none !important;
+}
