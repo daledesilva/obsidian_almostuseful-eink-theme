@@ -1263,3 +1263,32 @@ body.eink-touch-targets button {
 .workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .nav-buttons-container::after {
   display: none !important;
 }
+
+/* Toggles — rounded light-grey track with a round knob (white + black outline when on, grey + darker grey outline when off) */
+.checkbox-container {
+  background-color: #e0e0e0 !important;
+  border: 2px solid var(--eink-ink) !important;
+  border-radius: 14px !important;
+}
+
+.checkbox-container::after {
+  box-sizing: border-box;
+  width: 20px !important;
+  height: 20px !important;
+  top: 3.4px !important;
+  margin: 0 !important;
+  background-color: #c0c0c0 !important;
+  border: 2px solid #808080 !important;
+  border-radius: 50% !important;
+  transform: translateX(4px) !important;
+}
+
+.checkbox-container.is-enabled {
+  background-color: #e0e0e0 !important;
+}
+
+.checkbox-container.is-enabled::after {
+  background-color: var(--eink-paper) !important;
+  border-color: var(--eink-ink) !important;
+  transform: translateX(24.8px) !important;
+}
