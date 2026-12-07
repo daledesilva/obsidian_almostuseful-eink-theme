@@ -1264,7 +1264,7 @@ body.eink-touch-targets button {
   display: none !important;
 }
 
-/* Toggles — rounded light-grey track with a round knob (white + black outline when on, grey + darker grey outline when off) */
+/* Toggles — rounded light-grey track with a round knob (white + black outline when on, plain grey with no visible outline when off) */
 .checkbox-container {
   background-color: #e0e0e0 !important;
   border: 2px solid var(--eink-ink) !important;
@@ -1278,7 +1278,7 @@ body.eink-touch-targets button {
   top: 3.4px !important;
   margin: 0 !important;
   background-color: #c0c0c0 !important;
-  border: 2px solid #808080 !important;
+  border: 2px solid #c0c0c0 !important;
   border-radius: 50% !important;
   transform: translateX(4px) !important;
 }
