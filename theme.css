@@ -1174,33 +1174,65 @@ body.eink-touch-targets button {
   background-image: none !important;
 }
 
-/* Side panel view switcher dropdown (Files / Search / Tags...) */
+/* Side panel view switcher: trigger button + dropdown list */
 .workspace-drawer-tab-options-list {
   background-color: var(--eink-paper) !important;
   border: 2px solid var(--eink-ink) !important;
   border-radius: 14px !important;
+  padding: 52px 0 0 !important;
 }
 
+.workspace-drawer-tab-options .workspace-drawer-tab-select {
+  position: relative;
+  z-index: 2;
+  background-color: var(--eink-paper) !important;
+  background-image: var(--eink-tab-hatch) !important;
+  border: 2px solid var(--eink-ink) !important;
+  border-radius: 14px !important;
+  color: var(--eink-ink) !important;
+}
+
+.workspace-drawer-tab-options:has(.workspace-drawer-tab-options-list) .workspace-drawer-tab-select {
+  border-radius: 14px 14px 0 0 !important;
+}
+
+/* Rows: selected is plain paper, the rest get the faded canvas hatch */
 .workspace-drawer-tab-options-list .workspace-tab-header {
   background-color: var(--eink-paper) !important;
+  background-image: var(--eink-canvas-hatch) !important;
   color: var(--eink-ink) !important;
   border: none !important;
-  border-bottom: 2px solid var(--eink-ink) !important;
+  border-top: 2px solid var(--eink-ink) !important;
   border-radius: 0 !important;
 }
 
-.workspace-drawer-tab-options-list .workspace-tab-header:last-child {
-  border-bottom: none !important;
+.workspace-drawer-tab-options .workspace-drawer-tab-options-list .workspace-tab-header.is-active:not(.mod-root .workspace-tab-header) {
+  background-color: var(--eink-paper) !important;
+  background-image: none !important;
+  color: var(--eink-ink) !important;
 }
 
-.workspace-drawer-tab-options-list .workspace-tab-header.is-active {
-  background-color: var(--eink-ink) !important;
-  color: var(--eink-paper) !important;
+.workspace-drawer-tab-options .workspace-drawer-tab-options-list .workspace-tab-header.is-active:not(.mod-root .workspace-tab-header) svg {
+  color: var(--eink-ink) !important;
+  stroke: var(--eink-ink) !important;
 }
 
-/* Remove Obsidian's mobile white pill behind the row content so the selected row isn't white-on-white */
-.workspace-drawer-tab-options-list .workspace-tab-header-inner {
+/* Remove Obsidian's mobile white pill so the hatch shows behind the row content */
+.workspace-drawer-tab-options .workspace-tab-header-inner {
   background-color: transparent !important;
   border-radius: 0 !important;
-  color: inherit !important;
+  color: var(--eink-ink) !important;
+}
+
+.workspace-drawer-tab-options .workspace-tab-header-inner svg {
+  color: var(--eink-ink) !important;
+  stroke: var(--eink-ink) !important;
+}
+
+/* Knockout outline behind every title so the hatch doesn't run through the letters */
+.workspace-drawer-tab-options .workspace-tab-header-inner-title {
+  -webkit-text-stroke: 7.5px var(--eink-paper);
+  paint-order: stroke fill;
+  color: var(--eink-ink) !important;
+  font-weight: 600;
 }
