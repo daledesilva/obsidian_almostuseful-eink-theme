@@ -114,11 +114,18 @@ settings:
 
 .theme-light,
 .theme-dark {
-  /* Shared 1-bit diagonal hatch pattern (modals, inactive tabs, unpinned drawers) */
+  /* Shared 1-bit diagonal hatch patterns */
   --eink-hatch: repeating-linear-gradient(
     -45deg,
     var(--eink-ink) 0,
     var(--eink-ink) 2px,
+    transparent 2px,
+    transparent 10px
+  );
+  --eink-tab-hatch: repeating-linear-gradient(
+    -45deg,
+    #808080 0,
+    #808080 2px,
     transparent 2px,
     transparent 10px
   );
@@ -828,9 +835,10 @@ input[type="range"]::-webkit-slider-thumb {
   stroke: var(--eink-paper) !important;
 }
 
-/* Tabs — rounded top corners, 2px outlines, active = clean white, inactive = diagonal hatch */
+/* Tabs — rounded top corners, 2px outlines, active flows into content, inactive = lighter hatch */
 .workspace-tab-header-container {
   border-bottom: 2px solid var(--eink-ink);
+  overflow: visible !important;
 }
 
 .workspace-tab-header::before,
@@ -852,15 +860,18 @@ input[type="range"]::-webkit-slider-thumb {
 .mod-root .workspace-tab-header-container-inner {
   gap: 6px;
   padding-top: 4px;
-  padding-bottom: 0;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  overflow: visible !important;
 }
 
 .mod-root .workspace-tab-header {
   border: 2px solid var(--eink-ink) !important;
+  border-bottom: none !important;
   border-radius: 10px 10px 0 0 !important;
   overflow: hidden;
   background-color: var(--eink-paper) !important;
-  background-image: var(--eink-hatch) !important;
+  background-image: var(--eink-tab-hatch) !important;
   color: var(--eink-ink) !important;
   padding: 0 !important;
 }
@@ -870,10 +881,14 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .mod-root .workspace-tab-header.is-active {
+  position: relative;
+  z-index: 2;
   background-color: var(--eink-paper) !important;
   background-image: none !important;
   color: var(--eink-ink) !important;
   font-weight: 700;
+  margin-bottom: -2px !important;
+  padding-bottom: 2px !important;
 }
 
 .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title,
