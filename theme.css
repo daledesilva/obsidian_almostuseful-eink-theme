@@ -180,11 +180,12 @@ settings:
   --checkbox-radius: 0px;
   --tab-radius: 0px;
   --tab-radius-active: 0px;
+  --tab-curve: 0px;
   --toggle-radius: 0px;
   --toggle-thumb-radius: 0px;
   --tag-radius: 0px;
   --callout-radius: 0px;
-  --modal-radius: 0px;
+  --modal-radius: 14px;
 
   /* Text */
   --text-normal: var(--eink-ink);
@@ -818,16 +819,41 @@ input[type="range"]::-webkit-slider-thumb {
   stroke: var(--eink-paper) !important;
 }
 
-/* Tabs — clear solid borders & inverted active tab */
+/* Tabs — clear solid outlines, no inverted bottom curves, inverted active tab */
 .workspace-tab-header-container {
   border-bottom: 1px solid var(--eink-ink);
 }
 
+.workspace-tab-header::before,
+.workspace-tab-header::after,
+.workspace-tab-header.is-active::before,
+.workspace-tab-header.is-active::after,
+.workspace-tab-header-inner::after {
+  display: none !important;
+  content: none !important;
+  box-shadow: none !important;
+}
+
 .workspace-tab-header {
-  border-right: 1px solid var(--eink-ink);
-  border-radius: 0;
+  border-radius: 0 !important;
   color: var(--eink-ink);
   background-color: var(--eink-paper);
+}
+
+.mod-root .workspace-tab-header-container-inner {
+  gap: 4px;
+  padding-top: 4px;
+  padding-bottom: 0;
+}
+
+.mod-root .workspace-tab-header {
+  border: 1px solid var(--eink-ink) !important;
+  background-color: var(--eink-paper) !important;
+  padding: 0 !important;
+}
+
+.mod-root .workspace-tab-header-inner {
+  padding: 4px 10px !important;
 }
 
 .workspace-tab-header.is-active {
@@ -878,7 +904,14 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .modal,
-.prompt,
+.prompt {
+  background-color: var(--eink-paper) !important;
+  color: var(--eink-ink) !important;
+  border: 2px solid var(--eink-ink) !important;
+  border-radius: var(--modal-radius) !important;
+  overflow: hidden;
+}
+
 .menu,
 .popover,
 .suggestion-container,
