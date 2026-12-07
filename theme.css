@@ -892,6 +892,14 @@ input[type="range"]::-webkit-slider-thumb {
   padding: 4px 10px !important;
 }
 
+/* Crisp pure-paper contour knockout behind unselected tab titles (zero blur) */
+.mod-root .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-title {
+  -webkit-text-stroke: 5px var(--eink-paper);
+  paint-order: stroke fill;
+  color: var(--eink-ink) !important;
+  font-weight: 600;
+}
+
 .mod-root .workspace-tab-header.is-active {
   position: relative;
   z-index: 2;
