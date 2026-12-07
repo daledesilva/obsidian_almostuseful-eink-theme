@@ -1292,3 +1292,21 @@ body.eink-touch-targets button {
   border-color: var(--eink-ink) !important;
   transform: translateX(24.8px) !important;
 }
+
+/* Rounded buttons, text inputs and dropdowns to sit well with the 14px modal radius */
+button:not(.clickable-icon),
+.mod-cta,
+.mod-warning,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input:not([type]),
+textarea,
+select,
+.dropdown,
+.search-input-container input {
+  border-radius: 10px !important;
+}
