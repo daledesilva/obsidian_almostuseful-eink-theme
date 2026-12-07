@@ -130,6 +130,14 @@ settings:
     transparent 10px
   );
 
+  --eink-canvas-hatch: repeating-linear-gradient(
+    -45deg,
+    #c0c0c0 0,
+    #c0c0c0 2px,
+    transparent 2px,
+    transparent 10px
+  );
+
   /* Backgrounds — zero transparency, zero light-grey threshold flicker */
   --background-primary: var(--eink-paper);
   --background-primary-alt: var(--eink-surface);
@@ -1145,7 +1153,7 @@ body.eink-touch-targets button {
 
 /* New Tab canvas: faded hatch behind the action buttons (not the toolbar) */
 .empty-state {
-  background-image: var(--eink-tab-hatch) !important;
+  background-image: var(--eink-canvas-hatch) !important;
 }
 
 .empty-state-action {
