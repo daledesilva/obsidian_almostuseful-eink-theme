@@ -870,8 +870,8 @@ input[type="range"]::-webkit-slider-thumb {
   background-image: repeating-linear-gradient(
     -45deg,
     var(--eink-ink) 0,
-    var(--eink-ink) 1px,
-    transparent 1px,
+    var(--eink-ink) 2px,
+    transparent 2px,
     transparent 10px
   ) !important;
   opacity: 1 !important;
