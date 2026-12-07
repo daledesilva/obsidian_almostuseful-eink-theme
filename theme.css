@@ -1243,3 +1243,14 @@ body.eink-touch-targets button {
   color: var(--eink-ink) !important;
   font-weight: 600;
 }
+
+/* While the native vault switcher popup is open (its <select> holds focus), hatch the whole side panel so the list stands out */
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--eink-canvas-hatch);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 100;
+}
