@@ -165,6 +165,7 @@ settings:
   --background-modifier-message: var(--eink-ink);
 
   /* Dividers & Chrome Borders — 2px strokes for crisp 300 PPI e-ink legibility */
+  --border-width: 2px;
   --divider-width: 2px;
   --divider-width-hover: 2px;
   --divider-color: var(--eink-ink);
@@ -721,12 +722,23 @@ a.tag:hover {
 
 button,
 .mod-cta,
-.mod-warning {
+.mod-warning,
+.empty-state-action {
   background-color: var(--eink-paper);
   color: var(--eink-ink);
   border: 2px solid var(--eink-ink) !important;
-  border-radius: 0;
   font-weight: 600;
+}
+
+button,
+.mod-cta,
+.mod-warning {
+  border-radius: 0;
+}
+
+.view-header .clickable-icon,
+.view-action {
+  border-width: 2px !important;
 }
 
 button.mod-cta,
