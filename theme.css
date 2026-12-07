@@ -1173,3 +1173,34 @@ body.eink-touch-targets button {
   background-color: var(--eink-paper) !important;
   background-image: none !important;
 }
+
+/* Side panel view switcher dropdown (Files / Search / Tags...) */
+.workspace-drawer-tab-options-list {
+  background-color: var(--eink-paper) !important;
+  border: 2px solid var(--eink-ink) !important;
+  border-radius: 14px !important;
+}
+
+.workspace-drawer-tab-options-list .workspace-tab-header {
+  background-color: var(--eink-paper) !important;
+  color: var(--eink-ink) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--eink-ink) !important;
+  border-radius: 0 !important;
+}
+
+.workspace-drawer-tab-options-list .workspace-tab-header:last-child {
+  border-bottom: none !important;
+}
+
+.workspace-drawer-tab-options-list .workspace-tab-header.is-active {
+  background-color: var(--eink-ink) !important;
+  color: var(--eink-paper) !important;
+}
+
+/* Remove Obsidian's mobile white pill behind the row content so the selected row isn't white-on-white */
+.workspace-drawer-tab-options-list .workspace-tab-header-inner {
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+}
