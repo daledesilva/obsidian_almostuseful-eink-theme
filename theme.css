@@ -1244,13 +1244,24 @@ body.eink-touch-targets button {
   font-weight: 600;
 }
 
-/* While the native vault switcher popup is open (its <select> holds focus), hatch the whole side panel so the list stands out */
-.workspace-drawer:has(.workspace-drawer-header-switcher select:focus)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: var(--eink-canvas-hatch);
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 100;
+/* While the native vault switcher popup is open (its <select> holds focus), hatch the whole side panel *behind* its content so the list stands out */
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) {
+  background-image: var(--eink-tab-hatch) !important;
+}
+
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-drawer-inner,
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-drawer-active-tab-container,
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-drawer-header-switcher select {
+  background-color: transparent !important;
+}
+
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) * {
+  -webkit-text-stroke: 7.5px var(--eink-paper);
+  paint-order: stroke fill;
+}
+
+/* Drop Obsidian's white edge fades so the hatch isn't washed out at the top and bottom */
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .workspace-leaf-content::after,
+.workspace-drawer:has(.workspace-drawer-header-switcher select:focus) .nav-buttons-container::after {
+  display: none !important;
 }
