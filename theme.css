@@ -1180,26 +1180,30 @@ body.eink-touch-targets button {
   border: 2px solid var(--eink-ink) !important;
   border-radius: 14px !important;
   padding: 52px 0 0 !important;
+  scrollbar-gutter: auto !important;
 }
 
+/* Trigger is plain text + icon when closed; filled and outlined only while the dropdown is open */
 .workspace-drawer-tab-options .workspace-drawer-tab-select {
   position: relative;
   z-index: 2;
-  background-color: var(--eink-paper) !important;
-  background-image: var(--eink-tab-hatch) !important;
-  border: 2px solid var(--eink-ink) !important;
-  border-radius: 14px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 2px solid transparent !important;
   color: var(--eink-ink) !important;
 }
 
-.workspace-drawer-tab-options:has(.workspace-drawer-tab-options-list) .workspace-drawer-tab-select {
+.workspace-drawer-tab-options:not(.is-collapsed) .workspace-drawer-tab-select {
+  background-color: var(--eink-paper) !important;
+  background-image: var(--eink-tab-hatch) !important;
+  border: 2px solid var(--eink-ink) !important;
   border-radius: 14px 14px 0 0 !important;
 }
 
-/* Rows: selected is plain paper, the rest get the faded canvas hatch */
+/* Rows: selected is plain paper, the rest are light grey */
 .workspace-drawer-tab-options-list .workspace-tab-header {
-  background-color: var(--eink-paper) !important;
-  background-image: var(--eink-canvas-hatch) !important;
+  background-color: #e0e0e0 !important;
+  background-image: none !important;
   color: var(--eink-ink) !important;
   border: none !important;
   border-top: 2px solid var(--eink-ink) !important;
@@ -1229,10 +1233,13 @@ body.eink-touch-targets button {
   stroke: var(--eink-ink) !important;
 }
 
-/* Knockout outline behind every title so the hatch doesn't run through the letters */
-.workspace-drawer-tab-options .workspace-tab-header-inner-title {
+/* Knockout outline behind the open trigger's title so the hatch doesn't run through the letters */
+.workspace-drawer-tab-options:not(.is-collapsed) .workspace-drawer-tab-select .workspace-tab-header-inner-title {
   -webkit-text-stroke: 7.5px var(--eink-paper);
   paint-order: stroke fill;
+}
+
+.workspace-drawer-tab-options .workspace-tab-header-inner-title {
   color: var(--eink-ink) !important;
   font-weight: 600;
 }
